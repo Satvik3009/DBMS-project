@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeamForge - Find Your Perfect Team</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>TeamForge</h2>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="projects.html" class="nav-link">Projects</a>
+                <a href="teams.html" class="nav-link">Teams</a>
+                <div class="nav-auth" id="navAuth">
+                    <!-- Dynamic content from JS -->
+                </div>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Find Your Perfect <span class="highlight">Team</span></h1>
+                <p class="hero-subtitle">Connect with skilled developers, designers, and creators. Bring your project ideas to life with the right team members.</p>
+                <div class="hero-buttons">
+                    <a href="auth.html?action=signup" class="btn btn-primary">Get Started</a>
+                    <a href="projects.html" class="btn btn-secondary">Browse Projects</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">How TeamForge Works</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3>Create Projects</h3>
+                    <p>Share your project ideas and find team members with the right skills.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Join Teams</h3>
+                    <p>Apply to join teams working on exciting projects that match your interests.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Collaborate</h3>
+                    <p>Work together, manage tasks, and build amazing projects with your team.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Projects -->
+    <section class="recent-projects">
+        <div class="container">
+            <h2 class="section-title">Recent Projects</h2>
+            <div id="projectsGrid" class="projects-grid">
+                <!-- Projects will be loaded by JavaScript -->
+            </div>
+            <div class="text-center">
+                <a href="projects.html" class="btn btn-outline">View All Projects</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 TeamForge. Built with ❤️ for creators.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Load recent projects
+        async function loadRecentProjects() {
+            const { data: projects, error } = await window.supabaseClient
+                .from('projects')
+                .select('*')
+                .eq('is_public', true)
+                .order('created_at', { ascending: false })
+                .limit(6);
+
+            if (error) {
+                console.error('Error loading projects:', error);
+                return;
+            }
+
+            const grid = document.getElementById('projectsGrid');
+            if (projects.length === 0) {
+                grid.innerHTML = '<p class="no-projects">No projects yet. Be the first to create one!</p>';
+                return;
+            }
+
+            grid.innerHTML = projects.map(project => `
+                <div class="project-card">
+                    <h3>${project.title}</h3>
+                    <p class="project-description">${project.short_description || project.description?.substring(0, 100) + '...'}</p>
+                    <div class="project-meta">
+                        <span class="project-category">${project.category}</span>
+                        <span class="project-difficulty ${project.difficulty}">${project.difficulty}</span>
+                    </div>
+                    <div class="project-skills">
+                        ${project.required_skills?.slice(0, 3).map(skill => 
+                            `<span class="skill-tag">${skill}</span>`
+                        ).join('')}
+                    </div>
+                    <a href="projects.html#project-${project.id}" class="btn btn-small">View Project</a>
+                </div>
+            `).join('');
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadRecentProjects();
+            window.authManager.updateNavigation();
+        });
+    </script>
+</body>
+</html>

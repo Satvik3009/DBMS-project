@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teams - CollabHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html"><h2>CollabHub</h2></a>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="projects.html" class="nav-link">Projects</a>
+                <a href="teams.html" class="nav-link active">Teams</a>
+                <div class="nav-auth" id="navAuth">
+                    <!-- Dynamic content from JS -->
+                </div>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 100px; padding: 20px;">
+        <div class="page-header">
+            <h1>Find Teams</h1>
+            <p>Join teams looking for members with your skills</p>
+        </div>
+
+        <div class="search-section">
+            <input type="text" id="teamFilter" placeholder="Search teams..." class="search-input">
+        </div>
+
+        <div id="teamsContainer" class="projects-grid">
+            <!-- Teams will be loaded here -->
+            <div class="loading">Loading teams...</div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/teams.js"></script>
+</body>
+</html>

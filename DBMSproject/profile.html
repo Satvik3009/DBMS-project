@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - CollabHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html"><h2>CollabHub</h2></a>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="projects.html" class="nav-link">Projects</a>
+                <a href="teams.html" class="nav-link">Teams</a>
+                <div class="nav-auth" id="navAuth">
+                    <!-- Dynamic content from JS -->
+                </div>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 100px; padding: 20px;">
+        <div class="profile-tabs">
+            <button class="profile-tab active" data-tab="overview">Overview</button>
+            <button class="profile-tab" data-tab="projects">My Projects</button>
+            <button class="profile-tab" data-tab="teams">My Teams</button>
+            <button class="profile-tab" data-tab="applications">Applications</button>
+            <button class="profile-tab" data-tab="edit">Edit Profile</button>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="overviewTab" class="tab-content active">
+            <div id="profileDisplay">
+                <!-- Profile data will be loaded here -->
+                <div class="loading">Loading profile...</div>
+            </div>
+        </div>
+
+        <!-- My Projects Tab -->
+        <div id="projectsTab" class="tab-content">
+            <h3>My Projects</h3>
+            <div id="userProjects">
+                <!-- User projects will be loaded here -->
+            </div>
+        </div>
+
+        <!-- My Teams Tab -->
+        <div id="teamsTab" class="tab-content">
+            <h3>My Teams</h3>
+            <div id="userTeams">
+                <!-- User teams will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Applications Tab -->
+        <div id="applicationsTab" class="tab-content">
+            <h3>My Applications</h3>
+            <div id="userApplications">
+                <!-- Applications will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Edit Profile Tab -->
+        <div id="editTab" class="tab-content">
+            <h3>Edit Profile</h3>
+            <form id="profileEditForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editFname">First Name</label>
+                        <input type="text" id="editFname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editLname">Last Name</label>
+                        <input type="text" id="editLname" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editBio">Bio</label>
+                    <textarea id="editBio" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="editUserType">I am a</label>
+                    <select id="editUserType" required>
+                        <option value="student">Student</option>
+                        <option value="professional">Professional</option>
+                        <option value="faculty">Faculty</option>
+                        <option value="organizer">Organizer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editOrganization">Organization</label>
+                    <input type="text" id="editOrganization">
+                </div>
+                <div class="form-group">
+                    <label for="editDepartment">Department</label>
+                    <input type="text" id="editDepartment">
+                </div>
+                <div class="form-group">
+                    <label for="editDesignation">Designation</label>
+                    <input type="text" id="editDesignation">
+                </div>
+                <div class="form-group">
+                    <label for="editGithub">GitHub URL</label>
+                    <input type="url" id="editGithub">
+                </div>
+                <div class="form-group">
+                    <label for="editLinkedin">LinkedIn URL</label>
+                    <input type="url" id="editLinkedin">
+                </div>
+                <button type="submit" class="btn btn-primary">Update Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
